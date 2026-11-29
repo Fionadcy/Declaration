@@ -1,0 +1,70 @@
+version: "2026.1"
+layer: L4
+rules:
+  - id: L4-AGE-001
+    layer: L4
+    category: eligibility
+    title: 年龄符合补贴范围
+    basis: 《江州市青年人才生活补贴实施办法（2026）》第五条
+    severity: blocker
+    evaluator: age_limit
+    params:
+      max_age: 35
+    suggestion: 申报人年龄超过青年人才补贴上限，请核对出生日期或申报类别。
+  - id: L4-EDU-001
+    layer: L4
+    category: eligibility
+    title: 学历符合补贴范围
+    basis: 《江州市青年人才生活补贴实施办法（2026）》第五条
+    severity: blocker
+    evaluator: education_min
+    params:
+      min_rank: 2
+    suggestion: 本补贴要求全日制本科及以上学历，请提供对应学历证明。
+  - id: L4-SS-001
+    layer: L4
+    category: eligibility
+    title: 社保连续缴纳月数
+    basis: 《江州市青年人才生活补贴实施办法（2026）》第七条
+    severity: blocker
+    evaluator: social_security_months
+    params:
+      min_months: 3
+    suggestion: 请补充满足连续缴纳要求的社保缴费记录。
+  - id: L4-BANK-001
+    layer: L4
+    category: eligibility
+    title: 银行卡户名与申报人一致
+    basis: 《江州市青年人才生活补贴实施办法（2026）》第十四条
+    severity: major
+    evaluator: bank_name_match
+    suggestion: 请使用申报人本人名下的银行卡，并核对户名。
+  - id: L4-AMOUNT-001
+    layer: L4
+    category: eligibility
+    title: 补贴金额符合标准
+    basis: 《江州市青年人才生活补贴实施办法（2026）》第六条
+    severity: major
+    evaluator: subsidy_amount_standard
+    suggestion: 请按学历对应的补贴标准填写金额。
+  - id: L4-CITY-001
+    layer: L4
+    category: eligibility
+    title: 用人单位注册地
+    basis: 《江州市青年人才生活补贴实施办法（2026）》第七条
+    severity: major
+    evaluator: employer_city
+    params:
+      city: 江州
+    suggestion: 请确认用人单位为江州市注册企业，并提供相应证明。
+  - id: L4-EMP-001
+    layer: L4
+    category: eligibility
+    title: 用人单位信息完整
+    basis: 《江州市青年人才生活补贴实施办法（2026）》第七条
+    severity: major
+    evaluator: required_field_present
+    params:
+      field: employer_name
+      doc_type: application_form
+    suggestion: 请在申请表中填写完整的用人单位名称。

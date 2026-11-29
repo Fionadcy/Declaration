@@ -1,0 +1,31 @@
+version: "2026.1"
+layer: L1
+rules:
+  - id: L1-DOC-001
+    layer: L1
+    category: completeness
+    title: 必备材料齐全
+    basis: 《江州市青年人才生活补贴申报指南（2026）》第三条
+    severity: blocker
+    evaluator: required_docs_present
+    params:
+      required: [application_form, id_card, degree_certificate, social_security]
+    suggestion: 请补交缺失的申报材料后重新提交。
+  - id: L1-PAGE-001
+    layer: L1
+    category: completeness
+    title: 材料页数完整
+    basis: 《江州市青年人才生活补贴申报指南（2026）》第三条
+    severity: major
+    evaluator: min_pages
+    params:
+      min_pages: 1
+    suggestion: 请确认上传的是完整文件，而不是只有封面的扫描件。
+  - id: L1-EMPTY-001
+    layer: L1
+    category: completeness
+    title: 材料文件非空
+    basis: 《江州市青年人才生活补贴申报指南（2026）》第三条
+    severity: blocker
+    evaluator: file_non_empty
+    suggestion: 请重新上传可正常打开的文件。

@@ -1,0 +1,53 @@
+version: "2026.1"
+layer: L3
+rules:
+  - id: L3-ID-001
+    layer: L3
+    category: format
+    title: 身份证号校验位
+    basis: GB 11643-1999 公民身份号码
+    severity: major
+    evaluator: id_checksum
+    suggestion: 请核对身份证号码是否抄录正确。
+  - id: L3-DATE-001
+    layer: L3
+    category: format
+    title: 日期格式可解析
+    basis: 《江州市青年人才生活补贴申报指南（2026）》第四条
+    severity: major
+    evaluator: date_parseable
+    params:
+      fields: [graduation_date, application_date, id_valid_to]
+    suggestion: 请使用 YYYY-MM-DD 或 YYYY年M月D日 格式填写日期。
+  - id: L3-AMOUNT-001
+    layer: L3
+    category: format
+    title: 补贴金额大小写一致
+    basis: 《江州市青年人才生活补贴实施办法（2026）》第十二条
+    severity: major
+    evaluator: amount_case_match
+    suggestion: 请核对申请表补贴金额的大写与小写，二者必须一致。
+  - id: L3-NAME-001
+    layer: L3
+    category: format
+    title: 姓名长度合理
+    basis: 《江州市青年人才生活补贴申报指南（2026）》第四条
+    severity: minor
+    evaluator: name_length
+    suggestion: 请核对姓名是否完整、是否包含多余字符。
+  - id: L3-BANK-001
+    layer: L3
+    category: format
+    title: 银行卡号校验
+    basis: 《江州市青年人才生活补贴实施办法（2026）》第十四条
+    severity: major
+    evaluator: luhn
+    suggestion: 请核对银行卡号，避免手误或漏位。
+  - id: L3-PHONE-001
+    layer: L3
+    category: format
+    title: 手机号格式
+    basis: 《江州市青年人才生活补贴申报指南（2026）》第四条
+    severity: minor
+    evaluator: phone_format
+    suggestion: 请填写 11 位中国大陆手机号。

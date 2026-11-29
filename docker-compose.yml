@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-preaudit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-preaudit}
+      POSTGRES_DB: ${POSTGRES_DB:-preaudit}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-preaudit} -d ${POSTGRES_DB:-preaudit}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    profiles: ["full"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-preaudit}:${POSTGRES_PASSWORD:-preaudit}@postgres:5432/${POSTGRES_DB:-preaudit}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./.cache:/app/.cache
+    command: uvicorn src.app.main:app --host 0.0.0.0 --port 8000
+
+volumes:
+  pgdata:

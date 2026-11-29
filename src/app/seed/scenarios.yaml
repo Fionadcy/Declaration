@@ -1,0 +1,113 @@
+version: "2026.1"
+city: 江州
+policy: 江州市青年人才生活补贴实施办法（2026）
+scenarios:
+  - app_no: PR-2026-0001
+    applicant_id: APPL-0001
+    applicant_name: 张伟
+    application_date: "2026-04-15"
+    documents:
+      application_form:
+        file: application_form_v1.pdf
+        digital: true
+        fields:
+          applicant_name: 张伟
+          id_number: "330106199203151230"
+          phone: "13800138000"
+          employer_name: 江州云帆科技有限公司
+          position: 行政专员
+          education_level: 硕士研究生
+          school: 江州大学
+          major: 行政管理
+          graduation_date: "2023-06-30"
+          bank_card_no: "6222020200001234562"
+          bank_account_name: 张伟
+          application_date: "2026-04-15"
+          subsidy_amount_cn: 伍万元整
+          subsidy_amount_num: "30000.00"
+      id_card:
+        file: id_card_v1.pdf
+        digital: false
+        defects: [blur, glare]
+        fields:
+          applicant_name: 张伟
+          id_number: "330106199203151230"
+          birth_date: "1992年3月15日"
+          address: 江州市西湖区文一路100号
+          id_valid_to: "2018.03.15-2038.03.15"
+      degree_certificate:
+        file: degree_certificate_v1.pdf
+        digital: true
+        fields:
+          applicant_name: 张玮
+          school: 江州大学
+          major: 行政管理
+          education_level: 硕士研究生
+          graduation_date: "2023-06-30"
+          certificate_no: JZ20230630001
+      social_security:
+        file: social_security_v1.pdf
+        digital: false
+        defects: [skew, glare]
+        fields:
+          applicant_name: 张伟
+          id_number: "330106199203151249"
+          employer_name: 江州云帆数码科技有限公司
+          month_count: "2"
+          months: ["2026-01", "2026-02"]
+          issue_date: "2026-04-10"
+    corrections:
+      degree_certificate:
+        file: degree_certificate_v2.pdf
+        applicant_name: 张伟
+    defects:
+      - {type: name_mismatch, rule: X-NAME-001, doc_type: degree_certificate}
+      - {type: id_mismatch, rule: X-ID-001, doc_type: social_security}
+      - {type: org_mismatch, rule: X-ORG-001, doc_type: social_security}
+      - {type: social_months_short, rule: L4-SS-001, doc_type: social_security}
+      - {type: low_quality_scan, rule: L2-CONF-001, doc_type: id_card}
+      - {type: amount_case_mismatch, rule: L3-AMOUNT-001, doc_type: application_form}
+  - app_no: PR-2026-0002
+    applicant_id: APPL-0002
+    applicant_name: 李娜
+    application_date: "2026-04-20"
+    documents:
+      application_form:
+        file: application_form_v1.pdf
+        digital: true
+        fields:
+          applicant_name: 李娜
+          id_number: "330106199203151230"
+          phone: "13900139000"
+          employer_name: 江州云帆科技有限公司
+          position: 人力资源专员
+          education_level: 本科
+          school: 江州学院
+          major: 人力资源管理
+          graduation_date: "2022-06-30"
+          bank_card_no: "6222020200001234562"
+          bank_account_name: 李娜
+          application_date: "2026-04-20"
+          subsidy_amount_cn: 壹万元整
+          subsidy_amount_num: "10000.00"
+      id_card:
+        file: id_card_v1.pdf
+        digital: false
+        fields:
+          applicant_name: 李娜
+          id_number: "330106199203151230"
+          birth_date: "1992年3月15日"
+          address: 江州市西湖区文一路100号
+          id_valid_to: "2018.03.15-2038.03.15"
+      degree_certificate:
+        file: degree_certificate_v1.pdf
+        digital: true
+        fields:
+          applicant_name: 李娜
+          school: 江州学院
+          major: 人力资源管理
+          education_level: 本科
+          graduation_date: "2022-06-30"
+          certificate_no: JZ20220630002
+    defects:
+      - {type: missing_document, rule: L1-DOC-001, doc_type: social_security}

@@ -1,0 +1,43 @@
+version: "2026.1"
+layer: L2
+rules:
+  - id: L2-CONF-001
+    layer: L2
+    category: image_quality
+    title: 文字识别置信度
+    basis: 《江州市青年人才生活补贴申报指南（2026）》第三条第二款
+    severity: major
+    evaluator: ocr_confidence
+    params:
+      min_confidence: 0.72
+    suggestion: 请重新上传清晰扫描件；模糊、反光或遮挡会影响信息核验。
+  - id: L2-BLUR-001
+    layer: L2
+    category: image_quality
+    title: 图像清晰度
+    basis: 《江州市青年人才生活补贴申报指南（2026）》第三条第二款
+    severity: minor
+    evaluator: blur_score
+    params:
+      min_blur: 80.0
+    suggestion: 请使用原件重新扫描，避免拍照模糊。
+  - id: L2-GLARE-001
+    layer: L2
+    category: image_quality
+    title: 图像反光比例
+    basis: 《江州市青年人才生活补贴申报指南（2026）》第三条第二款
+    severity: minor
+    evaluator: glare_ratio
+    params:
+      max_glare: 0.30
+    suggestion: 请避免闪光灯或强光反射，重新扫描。
+  - id: L2-ROT-001
+    layer: L2
+    category: image_quality
+    title: 页面倾斜
+    basis: 《江州市青年人才生活补贴申报指南（2026）》第三条第二款
+    severity: minor
+    evaluator: rotation
+    params:
+      max_rotation: 5.0
+    suggestion: 请将材料摆正后重新扫描。

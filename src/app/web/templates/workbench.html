@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ app_name }}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="logged-out">
+<svg class="svg-sprite" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 7.8 7.5 9.5 4.3-1.7 7.5-5 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">审</div>
+      <div class="brand-text">
+        <strong>{{ app_name }}</strong>
+        <span>TALENT SUBSIDY · PRE-REVIEW CONSOLE</span>
+      </div>
+    </div>
+    <div class="header-divider"></div>
+    <nav class="breadcrumb">
+      <span>工作台</span><i>›</i><span id="crumb-app">申报单</span>
+    </nav>
+    <div class="header-spacer"></div>
+    <div class="header-status">
+      <span class="env-badge" id="env-badge"><i class="dot"></i>环境加载中</span>
+      <span class="env-badge subtle" id="mode-badge">—</span>
+    </div>
+    <div class="user-area">
+      <div class="avatar" id="user-avatar">审</div>
+      <div class="user-text">
+        <strong id="user-name">未登录</strong>
+        <span id="user-role">—</span>
+      </div>
+      <button id="btn-logout" class="icon-btn hidden" title="退出登录"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="nav-group">
+        <div class="nav-label">业务模块</div>
+        <a class="nav-item active" data-view="dashboard"><svg class="icon"><use href="#i-grid"/></svg><span>预审工作台</span></a>
+        <a class="nav-item" data-view="applications"><svg class="icon"><use href="#i-file"/></svg><span>申报单管理</span></a>
+        <a class="nav-item" data-view="doubts"><svg class="icon"><use href="#i-alert"/></svg><span>疑点复核</span><span class="nav-count" id="nav-doubt-count">0</span></a>
+        <a class="nav-item" data-view="rules"><svg class="icon"><use href="#i-layers"/></svg><span>规则库</span></a>
+        <a class="nav-item" data-view="audit"><svg class="icon"><use href="#i-shield"/></svg><span>审计日志</span></a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">运行状态</div>
+        <a class="nav-item" data-view="services"><svg class="icon"><use href="#i-database"/></svg><span>解析服务</span><i class="status-dot online"></i></a>
+        <a class="nav-item" data-view="costs"><svg class="icon"><use href="#i-chart"/></svg><span>成本与调用</span></a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="footer-line"><span>规则版本</span><strong id="rule-version">—</strong></div>
+        <div class="footer-line"><span>规则哈希</span><strong id="rule-hash">—</strong></div>
+        <div class="footer-line"><span>主模型</span><strong id="model-name">—</strong></div>
+        <div class="footer-note">演示数据为虚构，不替代人工审批</div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section id="login-panel" class="login-screen">
+        <div class="login-visual">
+          <div class="login-kicker">TALENT SUBSIDY · PRE-REVIEW SYSTEM</div>
+          <h1>申报材料<br>智能预审平台</h1>
+          <p>规则引擎承担确定性校验，大模型辅助理解，人工完成最终裁决。每条疑点都能回到原文页码与坐标，冲突不自动裁决。</p>
+          <div class="login-points">
+            <div><svg class="icon"><use href="#i-check"/></svg>多模态解析与字段级证据绑定</div>
+            <div><svg class="icon"><use href="#i-check"/></svg>L1-L4 分层规则与跨材料一致性</div>
+            <div><svg class="icon"><use href="#i-check"/></svg>Human-in-the-Loop 复核全链路留痕</div>
+          </div>
+          <div class="login-meta">规则版本 2026.1 · LangGraph 审核骨架 · 单进程演示环境</div>
+        </div>
+        <div class="login-card">
+          <div class="login-card-head"><span class="status-dot online"></span>审核员登录</div>
+          <label>账号<input id="login-user" value="reviewer" autocomplete="username"></label>
+          <label>密码<input id="login-pass" type="password" value="demo123" autocomplete="current-password"></label>
+          <button id="btn-login" class="btn primary block"><svg class="icon"><use href="#i-arrow"/></svg>进入工作台</button>
+          <div id="login-error" class="form-error hidden"></div>
+          <div class="login-hint">演示账号：reviewer / demo123，admin / demo123</div>
+        </div>
+      </section>
+
+      <div id="workspace" class="workspace-inner hidden">
+        <section id="view-dashboard" class="view">
+        <div class="page-head">
+          <div>
+            <div class="page-kicker">PRE-REVIEW CONSOLE</div>
+            <h1>预审工作台</h1>
+            <p>申报单、材料解析、规则校验、疑点复核与增量复核在同一工作区完成。</p>
+          </div>
+          <div class="page-actions">
+            <button id="btn-demo" class="btn ghost"><svg class="icon"><use href="#i-upload"/></svg>加载演示数据</button>
+            <button id="btn-refresh" class="btn ghost"><svg class="icon"><use href="#i-refresh"/></svg>刷新</button>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-icon blue"><svg class="icon"><use href="#i-file"/></svg></div>
+            <div><span>待处理申报</span><strong id="kpi-pending">0</strong><em>draft / running</em></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-icon amber"><svg class="icon"><use href="#i-alert"/></svg></div>
+            <div><span>当前疑点</span><strong id="kpi-doubts">0</strong><em>条</em></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-icon red"><svg class="icon"><use href="#i-shield"/></svg></div>
+            <div><span>阻断级</span><strong id="kpi-blockers">0</strong><em>需人工处理</em></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-icon green"><svg class="icon"><use href="#i-check"/></svg></div>
+            <div><span>当前任务</span><strong id="kpi-status">—</strong><em id="kpi-task">未启动</em></div>
+          </div>
+        </div>
+
+        <div class="workbench-grid">
+          <section class="col left-col">
+            <div class="card" id="apps-panel">
+              <div class="card-head"><h2>申报单</h2><span class="count" id="app-count">0</span></div>
+              <div class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="app-search" placeholder="搜索申报单号 / 姓名"></div>
+              <div class="table-wrap">
+                <table class="data-table app-table">
+                  <thead><tr><th>申报单</th><th style="width:84px">状态</th><th style="width:48px">版本</th></tr></thead>
+                  <tbody id="app-list"></tbody>
+                </table>
+                <div class="empty-state hidden" id="apps-empty"><svg class="icon"><use href="#i-file"/></svg><span>暂无申报单，点击“加载演示数据”</span></div>
+              </div>
+            </div>
+
+            <div class="card" id="materials-panel">
+              <div class="card-head"><h2>材料清单</h2><span class="count" id="material-count">0</span></div>
+              <div id="material-list" class="material-list"></div>
+              <input id="replace-file" type="file" accept=".pdf,.png,.jpg,.jpeg" class="hidden">
+              <div class="card-foot">替换材料会创建新版本并触发增量复核</div>
+            </div>
+          </section>
+
+          <section class="col center-col">
+            <div class="card run-card" id="run-panel">
+              <div class="run-head">
+                <div>
+                  <div class="run-kicker">CURRENT APPLICATION</div>
+                  <h2 id="app-title">未选择申报单</h2>
+                  <div class="run-sub" id="app-subtitle">从左侧选择一份申报材料</div>
+                </div>
+                <span id="app-status" class="status-chip neutral">—</span>
+              </div>
+              <div class="composer">
+                <textarea id="query" rows="3">帮我预审这份人才补贴申请</textarea>
+                <div class="composer-bar">
+                  <span class="composer-hint">自然语言指令 · 意图识别后进入对应子图</span>
+                  <div class="composer-actions">
+                    <button id="btn-report" class="btn ghost"><svg class="icon"><use href="#i-download"/></svg>报告</button>
+                    <button id="btn-resume" class="btn ghost hidden"><svg class="icon"><use href="#i-refresh"/></svg>恢复复核</button>
+                    <button id="btn-review" class="btn primary"><svg class="icon"><use href="#i-play"/></svg>启动预审</button>
+                  </div>
+                </div>
+              </div>
+              <div class="task-line" id="task-line"><span class="dot"></span>尚未启动预审</div>
+            </div>
+
+            <div class="card pipeline-card">
+              <div class="card-head"><h2>审核流水线</h2><span class="count">LangGraph</span></div>
+              <div id="pipeline" class="pipeline"></div>
+            </div>
+
+            <div class="card trace-card">
+              <div class="card-head"><h2>执行轨迹</h2><button id="btn-clear-trace" class="btn link">清空</button></div>
+              <div id="trace" class="timeline"><div class="empty-inline">启动预审后显示节点、计划与 SSE 事件。</div></div>
+            </div>
+
+            <div class="card" id="doubts-panel">
+              <div class="card-head">
+                <h2>疑点复核 <span class="count" id="doubt-count">0</span></h2>
+                <div class="filter-tabs" id="doubt-filters">
+                  <button class="filter active" data-filter="all">全部</button>
+                  <button class="filter" data-filter="blocker">阻断</button>
+                  <button class="filter" data-filter="major">严重</button>
+                  <button class="filter" data-filter="minor">一般</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table doubt-table">
+                  <thead><tr><th style="width:88px">等级</th><th style="width:64px">层级</th><th>疑点</th><th style="width:104px">状态</th></tr></thead>
+                  <tbody id="doubt-rows"></tbody>
+                </table>
+                <div class="empty-state hidden" id="doubts-empty"><svg class="icon"><use href="#i-check"/></svg><span>没有符合条件的疑点</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="col right-col">
+            <div class="card detail-card" id="detail-panel">
+              <div class="card-head"><h2>证据与裁决</h2><span class="count" id="detail-layer">—</span></div>
+              <div id="detail-body" class="hidden">
+                <div class="detail-title" id="detail-title"></div>
+                <div class="detail-meta" id="detail-meta"></div>
+                <div class="evidence-stage">
+                  <div class="evidence-toolbar"><span id="precision-label">—</span><button id="btn-reveal" class="btn tiny ghost"><svg class="icon"><use href="#i-eye"/></svg>显示原文</button></div>
+                  <div class="evidence-canvas"><img id="evidence-img" alt="证据页"><div id="evidence-overlay" class="overlay"></div></div>
+                </div>
+                <div class="rule-box"><div class="rule-label">系统说明</div><p id="detail-desc"></p></div>
+                <div class="suggestion-box"><div class="rule-label">处理建议</div><p id="detail-suggestion"></p></div>
+              </div>
+              <div id="detail-empty" class="empty-state"><svg class="icon"><use href="#i-alert"/></svg><span>选择一条疑点查看证据、规则依据与裁决入口</span></div>
+              <div id="decision-dock" class="decision-dock hidden">
+                <label>复核备注<textarea id="decision-note" rows="2" placeholder="填写裁决理由，写入审计"></textarea></label>
+                <div class="decision-actions">
+                  <button class="btn ghost" data-action="dismiss"><svg class="icon"><use href="#i-x"/></svg>驳回</button>
+                  <button class="btn warn" data-action="needs_correction"><svg class="icon"><use href="#i-alert"/></svg>需补正</button>
+                  <button class="btn primary" data-action="accept"><svg class="icon"><use href="#i-check"/></svg>接受</button>
+                </div>
+                <button id="btn-resume-dock" class="btn ghost decision-resume">完成裁决并恢复复核</button>
+              </div>
+            </div>
+
+            <div class="card task-meta-card">
+              <div class="card-head"><h2>任务信息</h2></div>
+              <dl class="meta-list">
+                <div><dt>任务 ID</dt><dd id="meta-task">—</dd></div>
+                <div><dt>计划模板</dt><dd id="meta-template">—</dd></div>
+                <div><dt>计划哈希</dt><dd id="meta-planhash">—</dd></div>
+                <div><dt>规则版本</dt><dd id="meta-rule">—</dd></div>
+                <div><dt>外部模式</dt><dd id="meta-mode">—</dd></div>
+                <div><dt>主模型</dt><dd id="meta-model">—</dd></div>
+              </dl>
+            </div>
+          </section>
+        </div>
+        </section>
+
+        <section id="view-applications" class="view hidden">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">APPLICATION REGISTRY</div>
+              <h1>申报单管理</h1>
+              <p>查看全部申报单、材料数量、当前版本与审核状态。</p>
+            </div>
+            <div class="page-actions">
+              <button id="btn-new-app" class="btn primary"><svg class="icon"><use href="#i-upload"/></svg>新建申报单</button>
+              <button id="btn-refresh-registry" class="btn ghost"><svg class="icon"><use href="#i-refresh"/></svg>刷新</button>
+            </div>
+          </div>
+          <div class="kpi-row" id="registry-kpis"></div>
+          <div class="card">
+            <div class="card-head"><h2>全部申报单</h2><span class="count" id="registry-count">0</span></div>
+            <div class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="registry-search" placeholder="搜索申报单号 / 申报人"></div>
+            <div class="table-wrap">
+              <table class="data-table registry-table">
+                <thead><tr><th>申报单</th><th>申报人</th><th>申报日期</th><th>版本</th><th>状态</th><th>材料</th><th>疑点</th><th style="width:88px">操作</th></tr></thead>
+                <tbody id="registry-rows"></tbody>
+              </table>
+              <div class="empty-state hidden" id="registry-empty"><svg class="icon"><use href="#i-file"/></svg><span>暂无申报单</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-doubts" class="view hidden">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">DOUBT REVIEW QUEUE</div>
+              <h1>疑点复核</h1>
+              <p>跨申报单查看全部疑点，按等级、状态筛选后进入证据与裁决。</p>
+            </div>
+            <div class="page-actions">
+              <select id="doubt-sev-filter" class="select">
+                <option value="">全部等级</option>
+                <option value="blocker">阻断</option>
+                <option value="major">严重</option>
+                <option value="minor">一般</option>
+              </select>
+              <select id="doubt-status-filter" class="select">
+                <option value="">全部状态</option>
+                <option value="open">待处理</option>
+                <option value="needs_human">需裁决</option>
+                <option value="needs_correction">需补正</option>
+                <option value="accepted">已接受</option>
+                <option value="dismissed">已驳回</option>
+              </select>
+              <button id="btn-refresh-doubts" class="btn ghost"><svg class="icon"><use href="#i-refresh"/></svg>刷新</button>
+            </div>
+          </div>
+          <div class="kpi-row" id="doubt-kpis"></div>
+          <div class="card">
+            <div class="card-head"><h2>疑点队列</h2><span class="count" id="global-doubt-count">0</span></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>申报单</th><th style="width:88px">等级</th><th style="width:64px">层级</th><th>疑点</th><th style="width:104px">状态</th><th style="width:76px">操作</th></tr></thead>
+                <tbody id="global-doubt-rows"></tbody>
+              </table>
+              <div class="empty-state hidden" id="global-doubts-empty"><svg class="icon"><use href="#i-check"/></svg><span>没有符合条件的疑点</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-rules" class="view hidden">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">RULE CATALOG</div>
+              <h1>规则库</h1>
+              <p>L1-L4 与跨材料一致性规则的版本、依据、严重等级和求值方式。</p>
+            </div>
+            <div class="page-actions"><span class="env-badge subtle" id="rules-version-badge">—</span></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>规则清单 <span class="count" id="rules-count">0</span></h2>
+              <div class="filter-tabs" id="rule-layer-filters">
+                <button class="filter active" data-layer="">全部</button>
+                <button class="filter" data-layer="L1">L1</button>
+                <button class="filter" data-layer="L2">L2</button>
+                <button class="filter" data-layer="L3">L3</button>
+                <button class="filter" data-layer="L4">L4</button>
+                <button class="filter" data-layer="X">一致性</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>规则 ID</th><th style="width:64px">层级</th><th style="width:100px">类别</th><th>标题</th><th style="width:88px">等级</th><th>依据</th></tr></thead>
+                <tbody id="rule-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-audit" class="view hidden">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">ACCESS AUDIT</div>
+              <h1>审计日志</h1>
+              <p>登录、上传、启动预审、裁决、原文 reveal 与下载的全链路记录。</p>
+            </div>
+            <div class="page-actions"><button id="btn-refresh-audit" class="btn ghost"><svg class="icon"><use href="#i-refresh"/></svg>刷新</button></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>访问与操作记录</h2><span class="count" id="audit-count">0</span></div>
+            <div class="table-wrap">
+              <table class="data-table audit-table">
+                <thead><tr><th style="width:168px">时间</th><th style="width:100px">操作者</th><th style="width:80px">角色</th><th style="width:140px">动作</th><th style="width:180px">资源</th><th>详情</th></tr></thead>
+                <tbody id="audit-rows"></tbody>
+              </table>
+              <div class="empty-state hidden" id="audit-empty"><svg class="icon"><use href="#i-shield"/></svg><span>暂无审计记录</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-services" class="view hidden">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">SERVICE OBSERVABILITY</div>
+              <h1>解析服务</h1>
+              <p>数据库、文本模型、OCR 与视觉兜底的配置、连通性和回放缓存状态。</p>
+            </div>
+            <div class="page-actions">
+              <button id="btn-refresh-services" class="btn ghost"><svg class="icon"><use href="#i-refresh"/></svg>刷新状态</button>
+              <button id="btn-probe-services" class="btn primary"><svg class="icon"><use href="#i-play"/></svg>连通性检测</button>
+            </div>
+          </div>
+          <div class="service-grid" id="service-grid"></div>
+          <div class="card">
+            <div class="card-head"><h2>回放缓存</h2><span class="count" id="cache-count">—</span></div>
+            <div class="cache-grid" id="cache-grid"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>最近一次探测</h2><span class="count" id="probe-time">未运行</span></div>
+            <div id="probe-results" class="probe-results"><div class="empty-inline">点击“连通性检测”会实际调用当前配置的外部服务。</div></div>
+          </div>
+        </section>
+
+        <section id="view-costs" class="view hidden">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">CALL & COST TELEMETRY</div>
+              <h1>成本与调用</h1>
+              <p>模型与 OCR 调用次数、实时/缓存比例、token 与延迟，用于演示可观测性与成本控制。</p>
+            </div>
+            <div class="page-actions"><button id="btn-refresh-costs" class="btn ghost"><svg class="icon"><use href="#i-refresh"/></svg>刷新</button></div>
+          </div>
+          <div class="kpi-row" id="cost-kpi-row"></div>
+          <div class="card">
+            <div class="card-head"><h2>最近调用</h2><span class="count" id="cost-count">0</span></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th style="width:168px">时间</th><th style="width:80px">类型</th><th>模型 / 节点</th><th style="width:88px">延迟</th><th style="width:110px">Token</th><th style="width:80px">缓存</th><th style="width:70px">状态</th></tr></thead>
+                <tbody id="cost-rows"></tbody>
+              </table>
+              <div class="empty-state hidden" id="cost-empty"><svg class="icon"><use href="#i-chart"/></svg><span>暂无调用记录</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="modal-new-app" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head"><h2>新建申报单</h2><button class="modal-close" data-close-modal="new-app"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <label>申报单号<input id="new-app-no" placeholder="PR-2026-0003"></label>
+    <label>申报人姓名<input id="new-app-name" placeholder="王小明"></label>
+    <label>申请人 ID<input id="new-app-applicant-id" value="APPL-0003"></label>
+    <label>申报日期<input id="new-app-date" type="date" value="2026-04-15"></label>
+    <div class="modal-actions">
+      <button class="btn ghost" data-close-modal="new-app">取消</button>
+      <button id="btn-create-app" class="btn primary">创建</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-rule" class="modal hidden">
+  <div class="modal-card wide">
+    <div class="modal-head"><h2 id="rule-modal-title">规则详情</h2><button class="modal-close" data-close-modal="rule"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <dl class="meta-list" id="rule-modal-body"></dl>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
